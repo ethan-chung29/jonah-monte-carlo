@@ -334,3 +334,10 @@ Evidence: Alter says "pity" is pointedly the wrong word for Jonah; he's upset ab
 Yes. Under these scores, the biblical choice is the single most likely option at every decision. It's often only 40–60%, so the alternate realities get real weight.
 
 Note: the chance of the *entire* real path happening in one simulated story is tiny (about 0.0002%), because 22 decisions are multiplied together. That's expected, not a flaw: even a 60% chance repeated 22 times is almost zero. The per-step check above is the one to use.
+
+## Review notes (Dec 1)
+Score changes: none. These are flags for you to decide on.
+1. **Score floor.** The lowest possible total is 4 (four 1s), so even a near-impossible option keeps some weight. Example: "Lot falls on a sailor" still gets 18%, even though the book assumes God controls the lots. To make an option rarer, either exclude it (as with "No fish") or allow 0 scores.
+2. **The vow (2:10) changes nothing yet.** Both options lead to the same next step, so the Alter/NJPS difference there can't affect any ending. To make it matter, let the vow change the chapter 4 weights (conditional probability).
+3. **The sermon (3:4) has identical Alter and NJPS scores**, since both translations soften God's second command.
+4. **The Alter/NJPS gaps are small:** 1–2 points on 5 decisions. Expect small differences in the results, and check whether they're bigger than the uncertainty.
