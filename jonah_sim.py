@@ -8,7 +8,9 @@ How it works:
 5. Extra analysis: uncertainty intervals, sensitivity ("which decision matters most"),
    and where stories first break away from the biblical path.
 
-Run:  python3 jonah_sim.py      (results go in results/)
+Run:  python3 jonah_sim.py                 your rubric scores      -> results/
+      python3 jonah_sim.py --text nli      NLI model's text scores -> results/nli/
+      python3 jonah_sim.py --text blend    average of the two      -> results/blend/
 """
 import os
 import numpy as np
@@ -155,13 +157,42 @@ def sensitivity(tree, metric):
     return base, rows
 
 
+# ---------- where the Text score comes from ----------
+
+def apply_text_mode(mode, trees=None):
+    """human = your rubric. nli = NLI model's text score. blend = average of the two.
+    Character, Parallels and God scores always stay yours."""
+    trees = trees or TREES
+    if mode == "human":
+        for tree in trees.values():
+            for d in tree.values():
+                for o in d["options"].values():
+                    o["weight"] = sum(o["scores"].values())
+        return
+    import csv
+    nli = {(r["version"], r["node"], r["option"]): float(r["nli_text"])
+           for r in csv.DictReader(open("nli_scores.csv"))}
+    for version, tree in trees.items():
+        for node, d in tree.items():
+            for opt, o in d["options"].items():
+                s, n = o["scores"], nli[(version, node, opt)]
+                text = n if mode == "nli" else (s["text"] + n) / 2
+                o["weight"] = text + s["char"] + s["par"] + s["god"]
+
+
 ALL_ENDINGS = sorted({o["next"] for t in TREES.values() for d in t.values()
                       for o in d["options"].values() if o["next"].startswith("END:")})
 HEADLINES = list(headline({}).keys())
 
 
 if __name__ == "__main__":
-    from report import write_report
+    import sys
+    import report
+    mode = sys.argv[sys.argv.index("--text") + 1] if "--text" in sys.argv else "human"
+    assert mode in ("human", "nli", "blend"), "use --text human, nli, or blend"
+    apply_text_mode(mode)
+    report.OUT = "results" if mode == "human" else f"results/{mode}"
+    print(f"Text scores from: {mode}")
     rng = np.random.default_rng(SEED)
     sims, exact = {}, {}
     for version, tree in TREES.items():
@@ -175,6 +206,6 @@ if __name__ == "__main__":
     unc = uncertainty()
     sens = {v: {m: sensitivity(t, m) for m in ("Nineveh saved", "Jonah accepts, if Nineveh is saved")}
             for v, t in TREES.items()}
-    os.makedirs("results", exist_ok=True)
-    write_report(sims, exact, unc, sens)
-    print("\nWrote results/summary.md and charts in results/")
+    os.makedirs(report.OUT, exist_ok=True)
+    report.write_report(sims, exact, unc, sens)
+    print(f"\nWrote {report.OUT}/summary.md and charts")

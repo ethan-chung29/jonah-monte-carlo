@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from jonah_sim import TREES, N_STORIES, N_BATCHES, ALL_ENDINGS, HEADLINES, interval
 
+OUT = "results"          # jonah_sim.py changes this for NLI / blend runs
 BLUE, ORANGE = "#257de0", "#f47230"          # Alter, NJPS
 INK, MUTED, GRID = "#1a1a1a", "#6b6b6b", "#e6e6e6"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
@@ -39,7 +40,7 @@ def chart_endings(sims, unc):
     ax.set_xlabel(f"Share of {N_STORIES:,} simulated stories (lines = 95% uncertainty interval)")
     ax.set_title("How Jonah's story ends: Alter vs NJPS", loc="left", color=INK, fontsize=12)
     ax.legend(frameon=False, loc="lower right")
-    fig.tight_layout(); fig.savefig("results/endings_compare.png", dpi=200); plt.close(fig)
+    fig.tight_layout(); fig.savefig(OUT + "/endings_compare.png", dpi=200); plt.close(fig)
 
 
 def chart_sensitivity(sens):
@@ -57,7 +58,7 @@ def chart_sensitivity(sens):
         ax.set_title(f"{metric.replace(', if Nineveh is saved', ' (if saved)')}: baseline {base:.0%}", loc="left", color=INK, fontsize=11)
     fig.suptitle("Which decisions matter most? (Alter; key option weight x0.5 to x1.5)",
                  x=0.01, ha="left", color=INK, fontsize=12)
-    fig.tight_layout(); fig.savefig("results/sensitivity.png", dpi=200); plt.close(fig)
+    fig.tight_layout(); fig.savefig(OUT + "/sensitivity.png", dpi=200); plt.close(fig)
 
 
 def chart_breaks(sims):
@@ -74,7 +75,7 @@ def chart_breaks(sims):
     ax.set_title("Where alternate realities split off from the biblical story (Alter)",
                  loc="left", color=INK, fontsize=12)
     ax.set_xlabel("Share of stories whose first departure from the Bible is here")
-    fig.tight_layout(); fig.savefig("results/breakpoints.png", dpi=200); plt.close(fig)
+    fig.tight_layout(); fig.savefig(OUT + "/breakpoints.png", dpi=200); plt.close(fig)
 
 
 def write_report(sims, exact, unc, sens):
@@ -115,4 +116,4 @@ def write_report(sims, exact, unc, sens):
         for node, verse, key, lo, hi in rows[:6]:
             L.append(f"| {node} ({verse}) | {key} | {pct(lo)} – {pct(hi)} | {hi-lo:.1%} |")
     L += ["", "## Charts", "", "- `endings_compare.png`", "- `sensitivity.png`", "- `breakpoints.png`", ""]
-    open("results/summary.md", "w").write("\n".join(L))
+    open(OUT + "/summary.md", "w").write("\n".join(L))

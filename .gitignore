@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# local Bible text and NLI cache (copyrighted translations; keep out of GitHub)
+data/
+_to_delete/

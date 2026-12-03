@@ -6,9 +6,9 @@
 
 | Measure | Alter | NJPS | NJPS − Alter |
 |---|---|---|---|
-| Nineveh saved | 13.4% (7.5%–20.6%) | 12.7% (7.0%–19.6%) | -0.7% (-1.1% to -0.4%) |
+| Nineveh saved | 13.0% (7.4%–20.1%) | 12.3% (6.9%–19.1%) | -0.6% (-1.0% to -0.4%) |
 | Jonah accepts God's point | 1.1% (0.4%–2.0%) | 1.0% (0.4%–1.9%) | -0.0% (-0.1% to +0.0%) |
-| Jonah accepts, if Nineveh is saved | 7.9% (3.8%–14.0%) | 8.0% (3.9%–14.0%) | +0.1% (-0.3% to +0.4%) |
+| Jonah accepts, if Nineveh is saved | 8.1% (3.9%–14.3%) | 8.3% (4.0%–14.3%) | +0.1% (-0.3% to +0.5%) |
 
 Numbers are best-guess values; brackets are 95% uncertainty intervals.
 
@@ -16,23 +16,23 @@ Numbers are best-guess values; brackets are 95% uncertainty intervals.
 
 | Ending | Alter (simulated) | Alter (exact) | NJPS (simulated) | NJPS (exact) |
 |---|---|---|---|---|
-| Nineveh destroyed | 30.7% | 30.7% | 31.2% | 31.4% |
-| Jonah replaced | 21.4% | 21.1% | 21.0% | 21.1% |
-| Nineveh never warned | 16.5% | 17.0% | 17.3% | 17.0% |
-| Nineveh spared for now | 8.6% | 8.4% | 8.5% | 8.4% |
-| Ship lost | 7.7% | 7.7% | 7.6% | 7.7% |
-| Nineveh saved, Jonah leaves | 4.0% | 4.0% | 4.0% | 4.0% |
+| Nineveh destroyed | 30.3% | 30.3% | 30.7% | 30.9% |
+| Jonah replaced | 21.3% | 21.0% | 21.0% | 21.0% |
+| Nineveh never warned | 16.4% | 16.9% | 17.2% | 16.9% |
+| Nineveh spared for now | 9.3% | 9.1% | 9.0% | 9.1% |
+| Ship lost | 8.0% | 7.9% | 7.8% | 7.9% |
 | Nineveh saved, Jonah bitter | 3.9% | 4.0% | 3.5% | 3.4% |
-| Nineveh saved, Jonah rejoices | 3.2% | 3.1% | 3.3% | 3.3% |
-| Jonah dies in the sea | 1.7% | 1.7% | 1.7% | 1.7% |
-| Nineveh saved, Jonah silent | 1.2% | 1.2% | 1.0% | 1.0% |
+| Nineveh saved, Jonah leaves | 3.7% | 3.8% | 3.8% | 3.8% |
+| Nineveh saved, Jonah rejoices | 3.0% | 3.0% | 3.1% | 3.1% |
+| Jonah dies in the sea | 1.7% | 1.8% | 1.8% | 1.8% |
+| Nineveh saved, Jonah silent | 1.2% | 1.2% | 1.1% | 1.0% |
 | Nineveh saved, Jonah accepts | 1.1% | 1.1% | 1.0% | 1.0% |
 
 Simulated and exact should agree within about 0.5 points. That checks the code.
 
 ## Most common full storylines (Alter)
 
-- 15.4%: Ask to die / quit
+- 15.3%: Ask to die / quit
 - 4.9%: Argue, then go → Says nothing
 - 3.5%: Argue, then go → Five-word warning → Ignore the warning
 - 3.4%: Obey at once → Says nothing
@@ -42,34 +42,34 @@ Simulated and exact should agree within about 0.5 points. That checks the code.
 
 Stories that follow the Bible exactly up to God's final question: 0.0%
 
-- call (1:3): 72.5%
-- destination (1:3): 11.1%
-- sleep (1:5): 6.3%
-- sailors_pray (1:5): 3.3%
-- captain (1:6): 3.0%
-- confess (1:12): 1.1%
+- call (1:3): 72.4%
+- destination (1:3): 10.7%
+- sleep (1:5): 6.5%
+- sailors_pray (1:5): 3.4%
+- captain (1:6): 3.1%
+- identity (1:9): 1.1%
 
-## Sensitivity: Nineveh saved (Alter, baseline 13.4%)
-
-| Decision | Option changed | Range when weight x0.5 to x1.5 | Swing |
-|---|---|---|---|
-| relent (3:10) | Relents | 9.0% – 16.0% | 7.0% |
-| king (3:6–9) | Full decree, animals included | 11.9% – 14.3% | 2.4% |
-| people (3:5) | Trust God, fast, wear sackcloth | 12.1% – 14.3% | 2.2% |
-| sermon (3:4) | Five-word warning | 12.4% – 14.0% | 1.7% |
-| call (1:3) | Flee | 12.9% – 14.1% | 1.2% |
-| second_call (3:1–3) | Goes to Nineveh | 12.9% – 13.7% | 0.9% |
-
-## Sensitivity: Jonah accepts, if Nineveh is saved (Alter, baseline 7.9%)
+## Sensitivity: Nineveh saved (Alter, baseline 13.0%)
 
 | Decision | Option changed | Range when weight x0.5 to x1.5 | Swing |
 |---|---|---|---|
-| final (4:10–11) | Accepts God's point | 4.5% – 10.6% | 6.1% |
-| reaction (4:1–3) | Angry, asks to die | 5.4% – 9.4% | 4.0% |
-| wait (4:5) | Waits on the hill | 5.7% – 9.1% | 3.4% |
-| call (1:3) | Flee | 7.9% – 7.9% | 0.0% |
-| king (3:6–9) | Full decree, animals included | 7.9% – 7.9% | 0.0% |
-| sleep (1:5) | Sleeps in the hold | 7.9% – 7.9% | 0.0% |
+| relent (3:10) | Relents | 8.7% – 15.6% | 6.9% |
+| king (3:6–9) | Full decree, animals included | 11.6% – 13.9% | 2.3% |
+| people (3:5) | Trust God, fast, wear sackcloth | 11.7% – 13.9% | 2.2% |
+| sermon (3:4) | Five-word warning | 12.0% – 13.6% | 1.6% |
+| call (1:3) | Flee | 12.5% – 13.7% | 1.2% |
+| second_call (3:1–3) | Goes to Nineveh | 12.5% – 13.3% | 0.8% |
+
+## Sensitivity: Jonah accepts, if Nineveh is saved (Alter, baseline 8.1%)
+
+| Decision | Option changed | Range when weight x0.5 to x1.5 | Swing |
+|---|---|---|---|
+| final (4:10–11) | Accepts God's point | 4.6% – 10.9% | 6.3% |
+| reaction (4:1–3) | Angry, asks to die | 5.6% – 9.6% | 4.0% |
+| wait (4:5) | Waits on the hill | 5.9% – 9.3% | 3.5% |
+| sleep (1:5) | Sleeps in the hold | 8.1% – 8.1% | 0.0% |
+| lots (1:7) | Lot falls on Jonah | 8.1% – 8.1% | 0.0% |
+| prayer (2:2–10) | Prays | 8.1% – 8.1% | 0.0% |
 
 ## Charts
 

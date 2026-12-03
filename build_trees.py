@@ -28,8 +28,10 @@ for sec in sections:
         for opt, is_real, typ, nxt, reality, *_s, total in main:
             if total == "excluded":
                 continue
-            weight = int(nj[opt][-1]) if (version == "NJPS" and opt in nj) else int(total)
-            options[opt] = {"weight": weight, "next": nxt, "type": typ, "reality": reality}
+            src = nj[opt][1:5] if (version == "NJPS" and opt in nj) else _s
+            scores = dict(zip(("text", "char", "par", "god"), map(int, src)))
+            weight = sum(scores.values())
+            options[opt] = {"weight": weight, "next": nxt, "type": typ, "reality": reality, "scores": scores}
             if is_real == "yes" or is_real == version:
                 real = opt
         tree[node] = {"title": title, "verse": verse, "real": real, "options": options}

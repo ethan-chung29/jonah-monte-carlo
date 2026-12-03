@@ -16,3 +16,13 @@ source .venv/bin/activate
 python3 build_trees.py     # only after changing scoring.md
 python3 jonah_sim.py
 ```
+
+## NLI check (optional)
+A natural language inference model scores how well the *rest* of Jonah supports each option, with that decision's own verses hidden (leave-one-out). It replaces or blends with the rubric's Text column; Character, Parallels and God stay human-scored.
+```
+pip install sentence-transformers   # one time
+python3 jonah_text.py               # one time: NJPS from Sefaria + Alter wording swaps -> data/ (not committed)
+python3 nli_score.py                # writes nli_scores.csv
+python3 compare_modes.py            # results/nli_comparison.md
+python3 jonah_sim.py --text nli     # or --text blend
+```

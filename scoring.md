@@ -55,7 +55,7 @@ Evidence: "got up" looks like obedience, then "to flee." Nineveh was the enemy c
 Evidence: Tarshish is far west, the opposite direction from Nineveh. Low impact on endings.
 | Option | Real | Type | Next | Alternate reality | Text | Char | Par | God | Total |
 |---|---|---|---|---|---|---|---|---|---|
-| Ship to Tarshish | yes | Main | sleep |  | 5 | 4 | 2 | 3 | 14 |
+| Ship to Tarshish | yes | Main | sleep |  | 5 | 5 | 2 | 3 | 15 |
 | Hide inland |  | Rejoin | second_call | No sea voyage. God finds him and calls again. | 1 | 2 | 3 | 3 | 9 |
 
 **Scoring note:** Tarshish is in the text. Hiding inland is possible but has no textual hint.
@@ -237,16 +237,16 @@ Evidence: even the animals fast, which is close to farce. Man and beast are pair
 Evidence: the repeated "turn back" (shuv): the people turn back from evil, so God turns back from harm. Alter's "a great city of God's" (3:3) suggests God cares about Nineveh. NJPS has "enormously large city" (footnote: "of God").
 | Option | Real | Type | Next | Alternate reality | Text | Char | Par | God | Total |
 |---|---|---|---|---|---|---|---|---|---|
-| Relents | yes | Main | reaction |  | 5 | 5 | 4 | 5 | 19 |
+| Relents | yes | Main | reaction |  | 5 | 5 | 5 | 5 | 20 |
 | Destroys anyway |  | End | END: Nineveh destroyed | The repentance isn't enough. | 1 | 1 | 2 | 2 | 6 |
-| Delays judgment |  | End | END: Nineveh spared for now | Saved today, destroyed later (Nahum). | 1 | 3 | 4 | 4 | 12 |
+| Delays judgment |  | End | END: Nineveh spared for now | Saved today, destroyed later (Nahum). | 2 | 3 | 5 | 4 | 14 |
 
 **NJPS scores:**
 | Option | Text | Char | Par | God | Total |
 |---|---|---|---|---|---|
-| Relents | 5 | 4 | 4 | 5 | 18 |
+| Relents | 5 | 4 | 5 | 5 | 19 |
 | Destroys anyway | 1 | 2 | 2 | 2 | 7 |
-| Delays judgment | 1 | 3 | 4 | 4 | 12 |
+| Delays judgment | 2 | 3 | 5 | 4 | 14 |
 
 **Scoring note:** God turns back when they turn back (shuv). Alter's 'city of God's' raises Char. Delayed judgment fits Nahum and 2 Kgs 22:20.
 
@@ -258,14 +258,14 @@ Evidence: the repeated "turn back" (shuv): the people turn back from evil, so Go
 Evidence: Alter has "very evil for Jonah… incensed." NJPS has "displeased… grieved." Jonah quotes Exod 34:6 back at God. The mission's success is what Jonah can't stand (Alter on 4:1–3).
 | Option | Real | Type | Next | Alternate reality | Text | Char | Par | God | Total |
 |---|---|---|---|---|---|---|---|---|---|
-| Angry, asks to die | yes | Main | wait |  | 5 | 5 | 4 | 4 | 18 |
+| Angry, asks to die | yes | Main | wait |  | 5 | 5 | 5 | 4 | 19 |
 | Rejoices |  | End | END: Nineveh saved, Jonah rejoices | Happy the city is saved. | 1 | 1 | 2 | 4 | 8 |
 | Leaves quietly |  | End | END: Nineveh saved, Jonah leaves | Goes home without a word. | 1 | 2 | 2 | 3 | 8 |
 
 **NJPS scores:**
 | Option | Text | Char | Par | God | Total |
 |---|---|---|---|---|---|
-| Angry, asks to die | 5 | 4 | 4 | 4 | 17 |
+| Angry, asks to die | 5 | 4 | 5 | 4 | 18 |
 | Rejoices | 1 | 2 | 2 | 4 | 9 |
 | Leaves quietly | 1 | 3 | 2 | 3 | 9 |
 
@@ -341,3 +341,13 @@ Score changes: none. These are flags for you to decide on.
 2. **The vow (2:10) changes nothing yet.** Both options lead to the same next step, so the Alter/NJPS difference there can't affect any ending. To make it matter, let the vow change the chapter 4 weights (conditional probability).
 3. **The sermon (3:4) has identical Alter and NJPS scores**, since both translations soften God's second command.
 4. **The Alter/NJPS gaps are small:** 1–2 points on 5 decisions. Expect small differences in the results, and check whether they're bigger than the uncertainty.
+
+## Change log
+**Dec 1: changes from outside research** (details in the project doc `claude/jonah-research-notes.md`)
+| Decision | Option | Change | Reason |
+|---|---|---|---|
+| destination (1:3) | Ship to Tarshish | Char 4 → 5 | Rashi and other rabbinic readers: Jonah fled by sea to leave the land where prophecy came to him, so the sea route is deliberate |
+| relent (3:10) | Relents | Par 4 → 5 | Strong canonical pattern of God relenting: Jer 18:7–8, Joel 2:13–14 ("who knows," same wording as Jonah 3:9), Exod 32:14, Amos 7 |
+| relent (3:10) | Delays judgment | Text 1 → 2, Par 4 → 5 | Pirkei de-Rabbi Eliezer 43 (spared 40 years, then destroyed), Tobit 14, Nahum, and the fall of Nineveh in 612 BCE; Guillaume reads 4:11 as a statement that punishment is only delayed |
+| reaction (4:1–3) | Angry, asks to die | Par 4 → 5 | Elijah and Jonah are the Bible's two prophets who ask God to take their lives out of despair and anger (1 Kgs 19:4; Jonah 4:3) |
+NJPS tables were changed the same way.
