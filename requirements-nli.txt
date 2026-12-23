@@ -1,0 +1,3 @@
+# Only needed for the optional NLI check (nli_score.py)
+-r requirements.txt
+sentence-transformers
